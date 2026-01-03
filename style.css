@@ -1,0 +1,2085 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Orbitron:wght@400..900&family=Space+Grotesk:wght@300..700&family=Titillium+Web:ital,wght@0,200;0,300;0,400;0,600;0,700;0,900;1,200;1,300;1,400;1,600;1,700&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* --- 1. Keyframes for Entrance --- */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.navbar {
+    padding: 40px 7%;
+    background: #ffffff;
+    position: fixed;
+    top: 0%;
+    width: 100%;
+    z-index: 9;
+    animation: slideDown 0.6s ease-out;
+    transition: all 0.3s ease;
+}
+
+.container {
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    /* Logo hover animation */
+    transition: transform 0.4s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.logo-img {
+    height: 30px;
+    width: auto;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #000;
+    font-size: 16px;
+    transition: 0.3s;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #000000;
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-links a:hover {
+    color: #000;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+}
+
+.quote-btn {
+    border: 1px solid #000;
+    padding: 12px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+    /* Button hover animation */
+    transition: all 0.3s ease;
+}
+
+.quote-btn:hover {
+    background-color: #000;
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile Menu Icon */
+.mobile-menu-icon {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+    transition: 0.3s;
+}
+
+.mobile-menu-icon:active {
+    transform: scale(0.9);
+}
+
+.mobile-menu-icon span {
+    width: 30px;
+    height: 3px;
+    background-color: black;
+    border-radius: 2px;
+}
+
+/* --- Responsive Media Queries (Same as your code) --- */
+@media (max-width: 992px) {
+
+    .nav-links,
+    .quote-btn {
+        display: none;
+    }
+
+    .mobile-menu-icon {
+        display: flex;
+    }
+
+    .navbar {
+        padding: 40px 4%;
+        position: static;
+     }
+}
+
+@media (max-width: 968px) {
+
+    .nav-links,
+    .quote-btn {
+        display: none;
+    }
+
+    .mobile-menu-icon {
+        display: flex;
+    }
+}
+
+/* ---------------------------------hero section strat--------------------------------- */
+
+.hero-container {
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 8%;
+    margin-top: 80px;
+    gap: 20px;
+}
+
+.hero-text-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+     font-family: "Orbitron", sans-serif;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #000;
+}
+
+
+
+.hero-description p {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #333;
+    margin-bottom: 30px;
+    max-width: 480px;
+}
+
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+}
+
+.cta-button {
+    background-color: #191a23;
+    color: white;
+    padding: 18px 50px;
+    border-radius: 12px;
+    max-width: 400px;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+
+/* --- MOBILE RESPONSIVE (Specific Order Fix) --- */
+@media (max-width: 768px) {
+    .hero-container {
+        display: grid;
+        /* Grid se order manage karna asaan hai */
+        grid-template-columns: 1fr;
+        padding: 40px 6%;
+    }
+
+    .hero-text-content {
+        display: contents;
+    }
+
+    .hero-title {
+        order: 1;
+        /* 1. Heading */
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+    }
+
+    .hero-image {
+        order: 2;
+        /* 2. Image */
+        justify-content: center;
+        margin-bottom: 25px;
+    }
+
+    .hero-container {
+        margin-top: -20px;
+    }
+
+    .hero-description {
+        order: 3;
+        /* 3. Paragraph & Button */
+        display: flex;
+        flex-direction: column;
+    }
+
+    .hero-description p {
+        max-width: 100%;
+    }
+
+    .cta-button {
+        max-width: 100%;
+    }
+}
+
+/* --- ANIMATIONS --- */
+
+/* 1. Define the Keyframes */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 2. Apply Animations to your existing classes */
+.hero-title {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.hero-description p {
+    animation: fadeInUp 0.8s ease-out 0.2s forwards;
+    /* 0.2s delay */
+    opacity: 0;
+    /* Start hidden */
+}
+
+.cta-button {
+    animation: fadeInUp 0.8s ease-out 0.4s forwards;
+    /* 0.4s delay */
+    opacity: 0;
+    /* Start hidden */
+}
+
+
+
+.hero-image img {
+    animation: fadeInRight 1s ease-out forwards;
+}
+
+/* Hover Animation for Button (Bonus) */
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 254, 254, 0.1);
+    background-color: #ffffff;
+    color: #000;
+    border: #000 solid 1px;
+}
+
+/* ----------------------------logo could section start----------------------------- */
+.logo-section {
+
+    padding: 60px 130px;
+    background: #ffffff;
+}
+
+.logo-slider {
+    overflow: hidden;
+    width: 100%;
+    margin: auto;
+    position: relative;
+}
+
+.logo-track {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+    width: max-content;
+    animation: scroll-left 20s linear infinite;
+}
+
+.logo-track img {
+    height: 30px;
+    width: auto;
+    filter: grayscale(100%);
+    opacity: 0.6;
+}
+
+/* 3. Animation: Right to Left */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+        /* Seamless looping */
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+
+    .logo-track {
+        gap: 40px;
+        /* Mobile par gap kam */
+    }
+
+    .logo-section {
+        padding: 60px 40px;
+    }
+}
+
+/* ----------------------------service info------------------------------ */
+.services-section {
+    width: 100%;
+    padding: 60px 8%;
+    /* Global side padding barkarar rahegi */
+    display: flex;
+    background: #ffffff;
+}
+
+.services-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    max-width: 900px;
+}
+
+.service-label {
+    background-color: #b9ff66;
+    /* Neon Green */
+    color: #000;
+    font-size: 2.2rem;
+    font-weight: 600;
+    padding: 2px 12px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.service-description {
+    font-size: 1.1rem;
+    color: #000;
+    max-width: 1000px;
+    line-height: 1.4;
+}
+
+/* --- Mobile Responsive Fix --- */
+@media (max-width: 768px) {
+    .services-header-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .service-description {
+        max-width: 100%;
+    }
+}
+
+/* ----------------------------------------service grid section--------------------------------------------- */
+/* Container Settings */
+.services-grid-section {
+    padding: 50px 8%;
+    /* width: 100%; */
+    background: #ffffff;
+}
+
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+/* Card General Styles */
+.service-card {
+    display: flex;
+    justify-content: space-between;
+    padding: 40px;
+    border-radius: 50px;
+    background-color: #191a23;
+    /* Dark background */
+    border-bottom: 5px solid #191a23;
+    transition: transform 0.3s ease;
+}
+
+/* Background Variations */
+.bg-grey {
+    background-color: #f3f3f3;
+}
+
+.bg-green {
+    background-color: #aeff4a;
+}
+
+.bg-dark {
+    background-color: #191a23;
+}
+
+.black-border {
+    border-bottom: 5px solid #e2e2e2;
+}
+
+/* Title Styling */
+.card-title {
+    display: flex;
+    flex-direction: column;
+    /* Isse words ek ke niche ek aayenge */
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 30px;
+}
+
+.highlight-green {
+    background-color: #b9ff66;
+    /* Neon Green */
+    color: #000;
+    padding: 2px 10px;
+    border-radius: 5px;
+    /* font-size: 1.5rem; */
+    font-weight: 600;
+    display: inline-block;
+    /* Box wrap karne ke liye zaroori hai */
+
+}
+
+.margin {
+    margin-top: -2px;
+}
+
+.highlight-white {
+    background-color: #fff;
+    color: #000;
+
+}
+
+/* Learn More Link */
+.learn-more {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-decoration: none;
+    color: #000;
+    font-size: 1.2rem;
+}
+
+
+.text-white {
+    color: #fff !important;
+}
+
+.link-text {
+    color: #000;
+}
+
+.icon-circle {
+    width: 40px;
+    height: 40px;
+    background-color: #191a23;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #99ce5a;
+    /* Arrow color */
+}
+
+.white-circle {
+    background-color: #fff;
+    color: #191a23;
+}
+
+/* Image Styling */
+.card-image img {
+    max-width: 200px;
+    height: auto;
+}
+
+.card-info {
+    flex: 1;
+    /* Text wali side zyada jagah le */
+}
+
+.card-image {
+    flex: 0 0 40%;
+    /* Image wali side 40% width le */
+    display: flex;
+    justify-content: flex-end;
+}
+
+.service-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.service-card:hover {
+    transform: translateY(-12px) scale(1.02) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    z-index: 8;
+}
+
+/* Icon rotate effect on hover */
+.service-card:hover .icon-circle {
+    transform: rotate(-45deg);
+    transition: transform 0.3s ease;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 900px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+        /* Mobile: 1 Card per row */
+    }
+
+    .service-card {
+        padding: 40px;
+        flex-direction: row;
+        /* Desktop jaisa side-by-side rakhega lekin column narrow hoga */
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+    }
+
+    .services-grid-section {
+        padding: 0 4%;
+    }
+}
+
+@media (max-width: 600px) {
+    .services-grid-section {
+        padding: 0 4%;
+    }
+
+    .service-card {
+        flex-direction: column;
+        /* Very small screens par image niche aa jayegi */
+        text-align: left;
+        align-items: flex-start;
+    }
+
+    .card-image {
+        margin-top: 20px;
+        align-self: flex-end;
+    }
+}
+
+/* --- MOBILE RESPONSIVE (Side-by-Side Fix) --- */
+@media (max-width: 768px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+        /* Mobile par 1 card per row */
+    }
+
+    .service-card {
+        padding: 25px;
+        /* Mobile par padding kam */
+        min-height: 200px;
+        flex-direction: row !important;
+        /* Force side-by-side */
+        gap: 15px;
+    }
+
+    .card-title {
+        font-size: 1.1rem;
+        /* Mobile par text thoda chota */
+        margin-bottom: 30px;
+    }
+
+    .card-image img {
+        max-width: 120px;
+        /* Mobile par image size chota */
+    }
+
+    .learn-more .link-text {
+
+        font-size: 0.9rem;
+        /* Mobile par sirf icon dikhega taaki jagah bache (Optional) */
+    }
+}
+
+@media (max-width: 445px) {
+    .learn-more .link-text {
+        margin-left: -5%;
+        font-size: 0.8rem;
+
+    }
+}
+
+/* --------------------------------------cta section start--------------------------------------------- */
+
+.cta-section {
+
+    padding: 40px 8%;
+    font-family: 'Inter', sans-serif;
+    background: #ffffff;
+}
+
+.cta-container {
+    max-width: 100%;
+    margin: 0 auto;
+    background-color: #f3f3f3;
+    /* Light grey background */
+    border-radius: 40px;
+    /* Rounded corners */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 60px;
+    overflow: hidden;
+    /* Image bahar na nikle */
+}
+
+.cta-content {
+    flex: 1;
+    max-width: 50%;
+}
+
+.cta-content h2 {
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #000;
+}
+
+.cta-content p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.cta-button2 {
+    display: inline-block;
+    background-color: #1a1d23;
+    /* Dark button color */
+    color: #ffffff;
+    padding: 18px 35px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+}
+
+.cta-button2:hover {
+    background-color: #000;
+}
+
+.cta-image {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.cta-image img {
+    /* max-width: 100%; */
+    height: 250px;
+}
+
+/* Responsive Design for Mobile */
+@media (max-width: 768px) {
+    .cta-container {
+        flex-direction: column;
+        text-align: center;
+        /* padding: 40px 30px; */
+    }
+
+    .cta-section {
+
+        padding: 40px 5%;
+    }
+
+    .cta-content {
+        max-width: 100%;
+        margin-bottom: 30px;
+    }
+
+    .cta-image {
+        justify-content: center;
+        margin: auto;
+        padding-left: 10%;
+    }
+
+}
+
+/* 1. Container ki positioning check karein */
+.cta-container {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+.cta-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* 2. Dots Animation Setup using Pseudo-element */
+.cta-container::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    /* Shuruat container ke upar se hogi */
+    left: 0;
+    width: 100%;
+    height: 200%;
+
+    /* Radial gradients se dots banaye gaye hain */
+    background-image:
+        radial-gradient(circle, #b9ff66 2px, transparent 4px),
+        radial-gradient(circle, #ff66b9 2px, transparent 4px),
+        radial-gradient(circle, #b18a0b 2px, transparent 4px),
+        radial-gradient(circle, #66b9ff 2px, transparent 4px);
+
+    /* Dots ki size aur spacing control karne ke liye */
+    background-size: 80px 80px, 180px 120px, 100px 100px;
+    background-position: 0 0, 40px 60px, 20px 30px;
+
+    z-index: -1;
+    /* Text aur button ke piche rakhne ke liye */
+    opacity: 0.8;
+    /* Dots ko halka rakha hai taake text parha ja sake */
+
+    /* Animation apply karna */
+    animation: fallingDots 10s linear infinite;
+}
+
+/* 3. Animation Logic: Niche girna aur Color badalna */
+@keyframes fallingDots {
+    0% {
+        transform: translateY(0);
+        filter: hue-rotate(0deg);
+    }
+
+    100% {
+        /* translateY(50%) loop ko seamless banata hai */
+        transform: translateY(50%);
+        filter: hue-rotate(360deg);
+        /* Is se color change hota rahega */
+    }
+}
+
+
+
+/* --------------------------------------------case studies section-------------------------------------------- */
+.case-studies-section {
+    width: 100%;
+    padding: 60px 8%;
+    display: flex;
+    background: #ffffff;
+}
+
+.case-studies-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+}
+
+.cs-label {
+    background-color: #b9ff66;
+    /* Neon Green */
+    color: #000;
+    font-size: 2rem;
+    font-weight: 600;
+    padding: 2px 16px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.cs-description {
+    font-size: 1.1rem;
+    color: #000;
+    max-width: 1000px;
+    line-height: 1.4;
+}
+
+/* --- Mobile Responsive Fix --- */
+@media (max-width: 768px) {
+
+    .case-studies-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .cs-description {
+        max-width: 100%;
+    }
+}
+
+/* --------------------------------------------case card section---------------------------------------------------- */
+.case-cards-section {
+    padding: 40px 8%;
+    background-color: #fff;
+}
+
+.case-cards-container {
+    background-color: #191a23;
+    /* Dark background from image */
+    border-radius: 45px;
+    padding: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    /* 3 Columns for desktop */
+    gap: 0;
+}
+
+.case-card {
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid #fff;
+    /* White vertical line */
+}
+
+/* Last card ki right line hatane ke liye */
+.case-card:last-child {
+    border-right: none;
+}
+
+.case-card p {
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.learn-more {
+    color: #b9ff66;
+    /* Neon green color */
+    text-decoration: none;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.learn-more:hover {
+    opacity: 0.8;
+}
+
+.arrow {
+    font-size: 1.5rem;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 992px) {
+    .case-cards-container {
+        grid-template-columns: 1fr;
+        /* Stack cards vertically */
+        padding: 40px;
+    }
+
+    .case-card {
+        padding: 30px 0;
+        border-right: none;
+        /* Side line khatam */
+        border-bottom: 1px solid #fff;
+        /* Line bottom mein shift */
+    }
+
+    .case-cards-section {
+        padding: 0 4%;
+    }
+
+    /* Mobile par last card ki bottom line hatane ke liye */
+    .case-card:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+
+    .case-card:first-child {
+        padding-top: 0;
+    }
+}
+
+/* 1. Container ko 'relative' karna zaroori hai taake animation iske andar rahe */
+.case-cards-container {
+    position: relative;
+    overflow: hidden;
+    /* Taake extra roshni bahar na nikle */
+    z-index: 1;
+}
+
+/* 2. Border animation banane wala element */
+.case-cards-container::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    /* Box se thoda bada taake ghoom sake */
+    height: 150%;
+    background: conic-gradient(#b9ff66, transparent, transparent, #b9ff66);
+    /* Neon Green color */
+    left: -25%;
+    top: -25%;
+    z-index: -1;
+    /* Isay content ke piche rakhna hai */
+    animation: rotateBorder 4s linear infinite;
+    /* 4 second mein ek chakkar */
+}
+
+/* 3. Dark background ko wapas lane ke liye (Overlay) */
+.case-cards-container::after {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    /* Ye jitna zyada hoga, border utna patla dikhega */
+    background: #191a23;
+    /* Aapka dark background color */
+    border-radius: 41px;
+    /* Container se thoda kam taake corners match karein */
+    z-index: -1;
+}
+
+/* 4. Ghoomne wala animation logic */
+@keyframes rotateBorder {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* -------------------------------------------process section------------------------------------------------- */
+.process-section {
+    width: 100%;
+    padding: 60px 8%;
+    display: flex;
+    background: #ffffff;
+}
+
+.process-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    /* Label aur text ko start mein rakhne ke liye */
+    gap: 30px;
+    max-width: 1200px;
+}
+
+.process-label {
+    background-color: #b9ff66;
+    /* Neon Green */
+    color: #000;
+    font-size: 2rem;
+    font-weight: 600;
+    padding: 2px 16px;
+    border-radius: 8px;
+    display: inline-block;
+    white-space: nowrap;
+    /* Text ko ek hi line mein rakhne ke liye */
+}
+
+.process-description {
+    font-size: 1.1rem;
+    color: #000;
+    max-width: 300px;
+    /* Paragraph width choti rakhi hai taaki design match kare */
+    line-height: 1.4;
+}
+
+/* --- Mobile Responsive Fix --- */
+@media (max-width: 768px) {
+    .process-header-container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .process-description {
+        max-width: 100%;
+    }
+
+    .process-label {
+        font-size: 1.5rem;
+        /* Mobile par label ka size thoda chota */
+    }
+}
+
+/* -----------------------------------------------process according section ---------------------------------------------- */
+.process-accordion-section {
+    padding: 20px 8%;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.accordion-item {
+    background-color: #f3f3f3;
+    /* Default grey background */
+    border: 1px solid #000;
+    border-radius: 40px;
+    box-shadow: 0px 5px 0px #000;
+    /* Bottom shadow effect */
+    overflow: hidden;
+    transition: background-color 0.3s ease;
+}
+
+/* Active State (Neon Green) */
+.accordion-item.active {
+    background-color: #b9ff66;
+}
+
+.accordion-header {
+    padding: 30px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.step-number {
+    font-size: 40px;
+     font-family: "Orbitron", sans-serif;
+    font-weight: 600;
+}
+
+.step-title {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.icon-wrapper {
+    width: 45px;
+    height: 45px;
+    background: #fff;
+    border: 1px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.accordion-content {
+    padding: 0 50px 30px 50px;
+    display: none;
+    /* Default hidden */
+}
+
+.accordion-item.active .accordion-content {
+    display: block;
+}
+
+.accordion-content hr {
+    border: 0;
+    border-top: 1px solid #000;
+    margin-bottom: 25px;
+}
+
+.accordion-content p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .process-accordion-section {
+        padding: 20px 6%;
+    }
+
+    .accordion-header {
+        padding: 20px;
+    }
+
+    .step-number {
+        font-size: 30px;
+    }
+
+    .step-title {
+        font-size: 18px;
+    }
+
+    .icon-wrapper {
+        width: 35px;
+        height: 35px;
+        font-size: 20px;
+    }
+}
+
+/* -----------------------------team header section ------------------------------------------ */
+.team-header-section {
+    width: 100%;
+    padding: 60px 8% 20px 8%;
+    /* Bottom padding thodi kam rakhi hai taaki cards ke kareeb rahe */
+    display: flex;
+    background: #ffffff;
+}
+
+.team-header-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+    max-width: 1200px;
+}
+
+.team-label {
+    background-color: #b9ff66;
+    /* Wahi signature Neon Green */
+    color: #000;
+    font-size: 2rem;
+    font-weight: 600;
+    padding: 2px 16px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.team-description {
+    font-size: 1.1rem;
+    color: #000;
+    max-width: 500px;
+    /* Text ko images ke mutabiq width di hai */
+    line-height: 1.4;
+}
+
+/* --- Mobile Responsive Fix --- */
+@media (max-width: 768px) {
+    .team-header-container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .team-description {
+        max-width: 100%;
+    }
+}
+
+/* ------------------------team grid section -------------------------- */
+.team-grid-section {
+    padding: 40px 8%;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    background-color: #fff;
+}
+
+.team-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 cards per row on desktop */
+    gap: 30px;
+}
+
+.team-card {
+    background-color: #fff;
+    border: 1px solid #000;
+    border-radius: 40px;
+    padding: 35px;
+    cursor: pointer;
+    box-shadow: 0px 5px 0px #000;
+    /* Bottom solid shadow */
+    transition: transform 0.3s ease;
+}
+
+.card-top {
+    display: flex;
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.image-wrapper {
+    width: 100px;
+    height: 100px;
+    position: relative;
+}
+
+/* Background shape style (similar to the image) */
+.image-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: contain;
+    z-index: 1;
+}
+
+.image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 2;
+}
+
+.member-info {
+    margin-left: 20px;
+    align-self: flex-end;
+}
+
+.member-info h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.member-info p {
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.linkedin-icon {
+    position: absolute;
+    top: 0;
+    right: 0;
+}
+
+.linkedin-icon img {
+    width: 30px;
+    height: 30px;
+}
+
+.team-card hr {
+    border: 0;
+    border-top: 1px solid #000;
+    margin-bottom: 20px;
+}
+
+.card-bottom p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #000;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .team-container {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 cards on tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .team-container {
+        grid-template-columns: 1fr;
+        /* 1 card on mobile */
+    }
+
+    .team-grid-section {
+        padding: 40px 6%;
+    }
+
+    .team-card {
+        padding: 25px;
+    }
+}
+
+.team-card {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.team-card:hover {
+    transform: translateY(-12px) scale(1.02) !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    z-index: 8;
+}
+
+
+
+/* -------------------------------------------see all button ---------------------------------------------- */
+.button-container {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    /* Button ko right side par rakhta hai */
+    padding: 20px 8%;
+    /* Side padding alignment ke liye */
+}
+
+.team-btn {
+    background-color: #191a23;
+    /* Dark black/grey color */
+    color: #ffffff;
+    padding: 18px 60px;
+    /* Button ki length aur height */
+    font-size: 1.1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 14px;
+    /* Smooth rounded corners */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effect: Jab mouse button par jaye */
+.team-btn:hover {
+    background-color: #333333;
+    transform: translateY(-2px);
+    /* Halki si movement */
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .button-container {
+        justify-content: center;
+        /* Mobile par button center ho jaye */
+    }
+
+    .team-btn {
+        width: 100%;
+        /* Mobile par poori width le le (Optional) */
+        max-width: 300px;
+    }
+}
+
+/* -------------------------------------testtimonail header----------------------------------------- */
+.testimonial-section {
+    width: 100%;
+    padding: 60px 8% 20px 8%;
+    display: flex;
+    background: #ffffff;
+}
+
+.testimonial-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 30px;
+    max-width: 1200px;
+}
+
+.testimonial-badge {
+    background-color: #b9ff66;
+    /* Signature Neon Green */
+    color: #000;
+    font-size: 2rem;
+    font-weight: 600;
+    padding: 2px 16px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+.testimonial-text {
+    font-size: 1.1rem;
+    color: #000;
+    max-width: 500px;
+    line-height: 1.4;
+}
+
+/* --- Mobile Responsive Fix --- */
+@media (max-width: 768px) {
+    .testimonial-wrapper {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .testimonial-text {
+        max-width: 100%;
+    }
+}
+
+/* ------------------------------testtimonail section ----------------------------- */
+.testimonials-section {
+    padding: 60px 8%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.testimonials-dark-card {
+    background-color: #191a23;
+    /* Dark background from source */
+    border-radius: 45px;
+    padding: 80px 0 60px 0;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.testimonials-track {
+    display: flex;
+    justify-content: center;
+    /* Main alignment for centering cards */
+    gap: 40px;
+    width: 100%;
+    /* overflow: hidden;  Jab JS lagayenge to ye add kar dijiyega */
+}
+
+.testimonial-item {
+    flex: 0 0 600px;
+    /* Card ki width */
+    display: flex;
+    flex-direction: column;
+}
+
+.bubble {
+    border: 1px solid #b9ff66;
+    /* Neon border from source */
+    color: #fff;
+    padding: 40px;
+    border-radius: 40px;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    position: relative;
+    margin-bottom: 50px;
+}
+
+/* Speech Bubble Triangle */
+.bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 60px;
+    width: 30px;
+    height: 30px;
+    background-color: #191a23;
+    border-left: 1px solid #b9ff66;
+    border-bottom: 1px solid #b9ff66;
+    transform: rotate(-45deg);
+}
+
+.client-meta {
+    padding-left: 70px;
+}
+
+.name {
+    color: #b9ff66;
+    /* Neon name */
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.role {
+    color: #fff;
+    font-size: 1rem;
+}
+
+/* Controls Alignment */
+.testimonials-nav {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-top: 60px;
+}
+
+.nav-arrow {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 2rem;
+    cursor: pointer;
+}
+
+.nav-dots {
+    display: flex;
+    gap: 12px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: #fff;
+    border-radius: 50%;
+    opacity: 0.5;
+}
+
+.dot.active {
+    background-color: #b9ff66;
+    /* Neon dot for active state */
+    opacity: 1;
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 768px) {
+    .testimonial-item {
+        flex: 0 0 90%;
+        /* Mobile par content center mein rahega */
+    }
+
+    .testimonials-section {
+        padding: 60px 6%;
+    }
+
+    .testimonials-track {
+        gap: 20px;
+    }
+}
+
+
+
+
+
+/* ------------------------contact us header ------------------------------------ */
+.contact-header-section {
+    padding: 50px 8%;
+    /* Side padding alignment ke liye */
+    width: 100%;
+}
+
+.contact-header-container {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    /* Label aur text ke beech ka gap */
+}
+
+.neon-label {
+    background-color: #b9ff66;
+    /* Neon Green color */
+    color: #000;
+    font-size: 2.2rem;
+    font-weight: 600;
+    padding: 0 10px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+.header-desc {
+    font-size: 1.1rem;
+    color: #000;
+    max-width: 350px;
+    /* Text ko images ki tarah wrap karne ke liye */
+    line-height: 1.4;
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 768px) {
+    .contact-header-container {
+        flex-direction: column;
+        /* Mobile par upar niche */
+        text-align: center;
+        gap: 20px;
+    }
+
+    .contact-header-section {
+        padding: 10px 10%;
+    }
+
+    .neon-label {
+        font-size: 2rem;
+    }
+
+    .header-desc {
+        max-width: 100%;
+        font-size: 1rem;
+    }
+}
+
+/* ----------------------------------------- contact us form------------------------------------------------- */
+.contact-section {
+    padding: 60px 8%;
+    width: 100%;
+}
+
+.contact-container {
+    background-color: #f3f3f3;
+    /* Light grey background */
+    border-radius: 45px;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    padding: 60px;
+}
+
+.contact-form-wrapper {
+    flex: 1;
+    max-width: 600px;
+    z-index: 2;
+}
+
+/* Radio Buttons Styling */
+.radio-group {
+    display: flex;
+    gap: 35px;
+    margin-bottom: 40px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.radio-label input {
+    display: none;
+}
+
+.custom-radio {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #000;
+    border-radius: 50%;
+    position: relative;
+    background: #fff;
+}
+
+.radio-label input:checked+.custom-radio::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px;
+    height: 14px;
+    background-color: #b9ff66;
+    /* Neon green dot */
+    border-radius: 50%;
+}
+
+/* Inputs Styling */
+.input-group {
+    margin-bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 18px 25px;
+    border: 1px solid #000;
+    border-radius: 14px;
+    background-color: #fff;
+    font-size: 1rem;
+    outline: none;
+}
+
+.input-group input::placeholder,
+.input-group textarea::placeholder {
+    color: #898989;
+}
+
+/* Submit Button */
+.send-btn {
+    width: 100%;
+    background-color: #191a23;
+    color: #fff;
+    padding: 20px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* Illustration */
+.contact-illustration {
+    position: absolute;
+    right: -7px;
+    top: 50%;
+    /* transform: translateY(-50%); */
+    z-index: 1;
+}
+
+.contact-illustration img {
+    max-width: 500px;
+}
+
+/* --- Mobile Responsive --- */
+@media (max-width: 1024px) {
+    .contact-illustration {
+        display: none;
+        /* Hide illustration on tablets/mobile to save space */
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-container {
+        padding: 40px 20px;
+    }
+
+    .contact-section {
+        padding: 60px 6%;
+    }
+
+    .radio-group {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+
+    .send-btn {
+        font-size: 1.1rem;
+    }
+}
+
+
+
+/* --- 1. Border Moving Animation Setup --- */
+.contact-border-anim-wrapper {
+    position: relative;
+    padding: 3px;
+    background: linear-gradient(90deg, #191a23, #191a23, #b9ff66, #191a23);
+    background-size: 300% 100%;
+    border-radius: 48px;
+    /* Container se thoda zyada */
+    animation: borderMove 4s linear infinite;
+    overflow: hidden;
+}
+
+@keyframes borderMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+.contact-container {
+    background-color: #f3f3f3;
+    border-radius: 45px;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    padding: 60px;
+    width: 100%;
+    z-index: 1;
+}
+
+/* --- 2. Scroll Animation (On Enter) --- */
+
+/* Jab user section par aaye to pura section fade-in ho */
+.contact-section {
+    view-timeline-name: --contact-scroll;
+    view-timeline-axis: block;
+    opacity: 0;
+    transform: scale(0.9);
+    animation: sectionReveal linear forwards;
+    animation-timeline: --contact-scroll;
+    animation-range: entry 10% cover 30%;
+}
+
+@keyframes sectionReveal {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Inputs aur Image ke liye Reveal */
+.input-group,
+.contact-illustration {
+    opacity: 0;
+    animation: elementReveal linear forwards;
+    animation-timeline: --contact-scroll;
+}
+
+.input-group:nth-child(1) {
+    animation-range: entry 15% cover 35%;
+}
+
+.input-group:nth-child(2) {
+    animation-range: entry 20% cover 40%;
+}
+
+.input-group:nth-child(3) {
+    animation-range: entry 25% cover 45%;
+}
+
+.contact-illustration {
+    animation-range: entry 10% cover 50%;
+    animation-name: slideFromRight;
+}
+
+@keyframes elementReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideFromRight {
+    from {
+        opacity: 0;
+        transform: translate(100px, -50%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(0, -50%);
+    }
+}
+
+/* --- 3. Input & Button Polish --- */
+.input-group input,
+.input-group textarea {
+    border: 1px solid #000;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.input-group input:focus {
+    border-color: #b9ff66;
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(185, 255, 102, 0.3);
+    transform: translateX(10px);
+    /* Type karte waqt halka move */
+}
+
+.send-btn {
+    background-color: #191a23;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    z-index: 1;
+}
+
+.send-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(185, 255, 102, 0.4), transparent);
+    transition: 0.5s;
+    z-index: -1;
+}
+
+.send-btn:hover::before {
+    left: 100%;
+}
+
+.send-btn:hover {
+    background-color: #000;
+    color: #b9ff66;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ------------------------ footer start-------------------------------------------- */
+.footer-section {
+    padding: 0 8% 40px 8%;
+    width: 100%;
+    background-color: #ffffff;
+}
+
+.footer-container {
+    background-color: #191a23;
+    /* Dark background */
+    border-radius: 45px 45px 0 0;
+    padding: 40px 60px;
+    color: #fff;
+}
+
+/* Footer Top Area */
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-nav {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-nav a {
+    color: #fff;
+    text-decoration: underline;
+    font-size: 0.9rem;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icon {
+    background-color: #fff;
+    color: #191a23;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+/* Footer Middle Area */
+.footer-middle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.contact-heading {
+    background-color: #b9ff66;
+    /* Neon Green highlight */
+    color: #000;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.footer-contact p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.footer-subscribe {
+    background-color: #2b2c39;
+    padding: 40px;
+    border-radius: 14px;
+    display: flex;
+    gap: 20px;
+}
+
+.sub-input {
+    background: transparent;
+    border: 1px solid #fff;
+    border-radius: 10px;
+    padding: 15px 20px;
+    color: #fff;
+    width: 250px;
+}
+
+.sub-btn {
+    background-color: #b9ff66;
+    /* Neon Green button */
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+    border-top: 1px solid #fff;
+    padding-top: 30px;
+    font-size: 0.85rem;
+}
+
+.footer-bottom a {
+    color: #fff;
+    margin-left: 20px;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 992px) {
+
+    .footer-top,
+    .footer-middle {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+    .footer-section {
+    padding: 0 0% 10px 0%;
+    }
+    .footer-container {
+    border-radius: 0;
+    padding:40px 20px;
+    }
+
+    .footer-nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .footer-subscribe {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .sub-input {
+        width: 100%;
+    }
+}
